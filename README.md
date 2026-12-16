@@ -11,8 +11,8 @@
 
 Responsibilities may be adjusted as development progresses.
 
-Video Demo #1 : https://github.com/JAVENT12/3D-Runner/issues/1
-Video Demo #2 : https://github.com/JAVENT12/3D-Runner/issues/2
+- Video Demo #1 : https://github.com/JAVENT12/3D-Runner/issues/1
+- Video Demo #2 : https://github.com/JAVENT12/3D-Runner/issues/2
 
 ## Game Overview
 
