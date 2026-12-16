@@ -1,0 +1,15 @@
+BANK ESCAPE ENVIRONMENT PACK — Unity, no C# scripts
+
+Install only ONE variant: URP if Project Settings > Graphics uses a Universal Render Pipeline asset, Built-in if no render pipeline asset is assigned. Also check Quality overrides. These two packs use matching GUIDs: never merge both at once.
+
+Extract the ZIP into the project ROOT (the folder containing Assets, Packages, ProjectSettings), not inside Assets. It adds only Assets/BankEnvironment and its .meta files.
+
+The prefabs are decorative additions, NOT replacements for gameplay tiles. No colliders, spawn points, tags, scripts, or trigger logic are included. Existing colliders and gameplay code must stay intact. Prefabs are built from Unity primitive cube meshes and native materials and lights. No third-party dependencies.
+
+In Unity, open the existing ground/hallway prefab in Prefab Mode. Drag BankHallwayDecor or SecurityHallwayDecor into the root as a new LAST child (keep existing child indices). Align it to the original floor; sample decor is 6 m wide, 10 m long, centered around local Z=0, with floor level at Y=0. Adjust scale and position to match the actual tile. If a tile pivot is at the beginning, move the decor forward by half the tile length as appropriate. Remove any visual wall pieces that cover the camera or overlap the old walls; do not remove gameplay objects. Apply MarbleFloor material to existing floor renderer if desired. Materials are solid colors, not textured marble. ExitArrowDecor is an arrow sign without text.
+
+VaultStartingDecor: place as a visual backdrop only at the starting area, aligned so the back wall is behind the player. It does not alter the route. Place cash, gold and camera props outside the lane. Point light prefabs are separate to avoid adding expensive realtime lights to every generated tile; put a few in the scene or selected tiles. The directional prefab is optional; if the scene already has a directional light, use that rather than a second. Light intensity may require adjustment.
+
+No left/right turns are included: they need confirmation that the runner supports turning. No Unity Editor was available for validation; verify import, lighting, player visibility and movement in Play Mode before committing. If your materials appear pink, check the render pipeline and select the matching pack. If switching packs, close Unity and replace only the supplied environment files, preserving any work you've added.
+
+Commit only the new Assets/BankEnvironment folder and Assets/BankEnvironment.meta plus any original prefabs/scenes you intentionally edited. Do not commit Library, Temp or Logs.

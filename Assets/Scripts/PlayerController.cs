@@ -24,9 +24,17 @@ public class PlayerController : MonoBehaviour
     private bool turnAvailable = false;
     private bool turnRequested = false;
 
+    public AudioClip jumpSound;
+    public AudioClip turnSound;
+    public AudioClip deathSound;
+
+    private AudioSource sfxSource;
+    private bool deathSoundPlayed;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        sfxSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -72,6 +80,7 @@ public class PlayerController : MonoBehaviour
             // Game over if the player misses the turn
             else if (distance <= forwardSpeed * Time.deltaTime)
             {
+                PlayDeathSound();
                 FindAnyObjectByType<GameManager>().GameOver();
                 return;
             }
@@ -101,6 +110,7 @@ public class PlayerController : MonoBehaviour
                 keyboard.spaceKey.wasPressedThisFrame)
             {
                 verticalSpeed = jumpForce;
+                PlaySound(jumpSound);
             }
         }
 
@@ -130,6 +140,7 @@ public class PlayerController : MonoBehaviour
             {
                 Debug.Log("Wrong turn!");
 
+                PlayDeathSound();
                 FindAnyObjectByType<GameManager>().GameOver();
             }
         }
@@ -172,5 +183,27 @@ public class PlayerController : MonoBehaviour
         turnAvailable = false;
         turnRequested = false;
         turnPoint = null;
+
+        PlaySound(turnSound);
+    }
+
+    // Play sound effects
+    private void PlaySound(AudioClip clip)
+    {
+        if (sfxSource == null)
+            sfxSource = GetComponent<AudioSource>();
+
+        if (sfxSource != null && clip != null)
+            sfxSource.PlayOneShot(clip);
+    }
+
+    // Play death sound only once
+    public void PlayDeathSound()
+    {
+        if (deathSoundPlayed)
+            return;
+
+        deathSoundPlayed = true;
+        PlaySound(deathSound);
     }
 }
