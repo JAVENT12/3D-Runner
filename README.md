@@ -7,7 +7,7 @@
 | Isabella Soriano | Core Gameplay & Integration |
 | Jason Ventura | Level Design & Environment |
 | Jaeli Tilley | Obstacles & Animation |
-| Marvee | UI, Menus & Testing |
+| Marvee Balyos | UI, Menus & Testing |
 
 Responsibilities may be adjusted as development progresses.
 
